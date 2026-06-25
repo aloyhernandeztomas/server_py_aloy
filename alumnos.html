@@ -1,0 +1,50 @@
+<div class="contenedor-registro">
+    <div class="tarjeta-formulario">
+        <h2>Formulario Alumnos </h2>
+        
+        <form action="/guardarAlumno" method="POST">
+            
+            <div class="campo-grupo">
+                <label>Nombre del Estudiante</label>
+                <input type="text" name="nombre" required>
+            </div>
+
+            <div class="campo-grupo">
+                <label>Apellido del Estudiante</label>
+                <input type="text" name="apellido" required>
+            </div>
+
+            <div class="campo-grupo">
+                <label>Edad del Estudiante</label>
+                <input type="number" name="edad">
+            </div>
+
+            <div class="campo-grupo">
+                <label>Fecha de Nacimiento</label>
+                <input type="date" name="nacimiento" required>
+            </div>
+
+            <div class="campo-grupo">
+                <label>Grado Escolar (1 a 7)</label>
+                <input type="number" name="grado" min="1" max="7" required>
+            </div>
+
+            <div class="campo-grupo">
+                <label>Curso</label>
+                <div class="opciones-fila">
+                    <label><input type="radio" name="curso" value="A" required> A</label>
+                    <label><input type="radio" name="curso" value="B"> B</label>
+                    <label><input type="radio" name="curso" value="C"> C</label>
+                </div>
+            </div>
+
+            <div class="campo-grupo">
+                <label>Correo Electrónico</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <button type="submit" class="btn-registrar">Finalizar Registro</button>
+
+        </form>
+    </div>
+</div>

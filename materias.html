@@ -1,0 +1,32 @@
+<div class="contenedor-registro">
+    <div class="tarjeta-formulario">
+        <h2>Formulario Materias</h2>
+        
+        <form action="/guardarMateria" method="POST">
+            
+            <div class="campo-grupo">
+                <label>Nombre de la Materia (ej: Lengua, Matemática)</label>
+                <input type="text" name="nombre" required>
+            </div>
+
+            <div class="campo-grupo">
+                <label>Grado Escolar (1-7)</label>
+                <input type="number" name="grado" required>
+            </div>
+            <div class="campo-grupo">
+                <label>curso</label>
+                <div class="opciones-fila">
+                    <label><input type="radio" name="seccion" value="A" checked>A</label>
+                    <label><input type="radio" name="seccion" value="B"> B</label>
+                    <label><input type="radio" name="seccion" value="C"> C</label>
+                </div>
+            <div class="campo-grupo">
+                <label>Profesor de la materia</label>
+                <input type="number" name="id_profesores" required>
+            </div>
+
+            <button type="submit" class="btn-registrar">Finalizar Registro</button>
+
+        </form>
+    </div>
+</div>

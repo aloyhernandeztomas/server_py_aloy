@@ -1,0 +1,36 @@
+<div class="contenedor-registro">
+    <div class="tarjeta-formulario">
+        <h2>Portal de Profesores - Registro</h2>
+        
+        <form action="/guardarProfesor" method="POST">
+            
+            <div class="campo-grupo">
+                <label>Nombre del Profesor</label>
+                <input type="text" name="nombre" required>
+            </div>
+
+            <div class="campo-grupo">
+                <label>Apellido del Profesor</label>
+                <input type="text" name="apellido" required>
+            </div>
+
+            <div class="campo-grupo">
+                <label>DNI / Documento</label>
+                <input type="number" name="dni" required>
+            </div>
+
+            <div class="campo-grupo">
+                <label>Materia</label>
+                <input type="text" name="especialidad">
+            </div>
+
+            <div class="campo-grupo">
+                <label>Correo Electrónico</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <button type="submit" class="btn-registrar">Finalizar Registro</button>
+
+        </form>
+    </div>
+</div>

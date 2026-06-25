@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Gestión Escolar - Instituto El Obraje</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #ffffff;
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        h1 {
+            margin: 0;
+            font-size: 26px;
+            color: #333333;
+        }
+        
+        /* BARRA DE NAVEGACIÓN NEGRA */
+        nav {
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        /* ESTILO UNIFICADO PARA LOS BOTONES DEL MENÚ */
+        .btn-menu {
+            background: none;
+            border: none;
+            color: #ffffff;
+            padding: 14px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
+            box-sizing: border-box;
+        }
+        .btn-menu:hover {
+            background-color: #333333;
+        }
+
+        /* CONTENEDOR DEL DESPLEGABLE */
+        .desplegable {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* EL SUBMENÚ FLOTANTE */
+        .contenido-desplegable {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 180px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 999;
+            border-radius: 0 0 4px 4px;
+            left: 0;
+        }
+        .contenido-desplegable a {
+            color: #000000;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            border-bottom: 1px solid #f0f0f0;
+            text-align: left;
+        }
+        .contenido-desplegable a:hover {
+            background-color: #f4f4f9;
+        }
+        
+        /* ACCIÓN DE HOVER: Muestra el submenú cuando el cursor pasa por encima */
+        .desplegable:hover .contenido-desplegable {
+            display: block;
+        }
+        
+        main {
+            flex: 1;
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto 40px auto;
+        }
+        footer {
+            background-color: #ffffff;
+            color: #666666;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 13px;
+            border-top: 1px solid #e0e0e0;
+            margin-top: auto;
+        }
+
+        /* ESTILOS COMPARTIDOS PARA EL MARCO DE LOS FORMULARIOS */
+        .contenedor-registro {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .tarjeta-formulario {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-sizing: border-box;
+        }
+
+        .tarjeta-formulario h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #333333;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            text-align: center;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 10px;
+        }
+
+        .campo-grupo {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 18px;
+        }
+
+        .campo-grupo label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #444444;
+            font-size: 14px;
+        }
+
+        .campo-grupo input[type="text"],
+        .campo-grupo input[type="number"],
+        .campo-grupo input[type="date"],
+        .campo-grupo input[type="email"] {
+            padding: 10px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font-size: 15px;
+            transition: border-color 0.2s;
+        }
+
+        .campo-grupo input:focus {
+            border-color: #000000;
+            outline: none;
+        }
+
+        .opciones-fila {
+            display: flex;
+            gap: 15px;
+            padding: 5px 0;
+        }
+
+        .opciones-fila label {
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .btn-registrar {
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .btn-registrar:hover {
+            background-color: #333333;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Sistema de Gestión Escolar - Instituto El Obraje</h1>
+    </header>
+
+    <nav>
+        <a class="btn-menu" href="/">Inicio</a>
+
+        <div class="desplegable">
+            <a class="btn-menu" href="/registroAlumno">Alumnos ▾</a>
+            <div class="contenido-desplegable">
+                <a href="/alumnos">Lista de Alumnos</a>
+            </div>
+        </div>
+
+        <div class="desplegable">
+            <a class="btn-menu" href="/registroProfesor">Profesores ▾</a>
+            <div class="contenido-desplegable">
+                <a href="/profesores">Lista de Profesores</a>
+            </div>
+        </div> <div class="desplegable">
+            <a class="btn-menu" href="/registroMateria">Materias ▾</a>
+            <div class="contenido-desplegable">
+                <a href="/materias">Lista de Materias</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        {{CUERPO}}
+    </main>
+
+    <footer>
+        <p>&copy; {{PIE}}</p>
+    </footer>
+
+</body>
+</html>
